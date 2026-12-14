@@ -14,7 +14,14 @@ const service = readJson("discovery/ai-service.json")
 const registry = readJson("server.json")
 
 assert.equal(card.name, "InterAI Risk Oracle")
-assert.equal(card.version, registry.version)
+// The MCP Registry requires a unique version for metadata-only publications.
+// Permit an explicit registry-only suffix without changing the A2A runtime version.
+assert.ok(
+  registry.version === card.version ||
+    (registry.version.startsWith(card.version + ".registry.") &&
+      /^[1-9]\d*$/.test(registry.version.slice((card.version + ".registry.").length))),
+  "MCP Registry version must match the runtime or be an explicit registry-only revision"
+)
 assert.equal(Object.hasOwn(card, "url"), false, "A2A 1.0 card must use supportedInterfaces")
 
 assert.ok(Array.isArray(card.supportedInterfaces) && card.supportedInterfaces.length > 0)
