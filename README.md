@@ -33,6 +33,18 @@ The important boundary is not merely **can this principal technically perform th
 
 That makes InterAI complementary to authentication, permissions, spend limits, workflow rules, and domain-specific controls rather than a replacement for them.
 
+## MCP Quick Start
+
+Connect an MCP client to `https://api.interailabs.dev/mcp` using Streamable HTTP. No local server or API key is required for public discovery, including `oracle.discovery_bundle` and `oracle.get_pricing`.
+
+```bash
+claude mcp add --transport http interai-risk-oracle https://api.interailabs.dev/mcp
+```
+
+For authenticated verification (`oracle.verify_autonomous_action`, `oracle.verify_batch`, `oracle.verify_response`), obtain your own prepaid API key via [onboarding](https://api.interailabs.dev/onboard) and configure the HTTP header `Authorization: Bearer <INTERAI_API_KEY>` in your MCP client. The placeholder is not a credential; supply the key securely in the client and omit the entire header for public discovery. Authenticated receipt access is account-scoped; anonymous receipt lookup returns a limited public summary. See [current pricing and limits](https://api.interailabs.dev/pricing) before making verification calls. Listing or discovery availability does not make authenticated verification free.
+
+A2A clients use the [Agent Card](https://api.interailabs.dev/.well-known/agent-card.json) and its declared Bearer authentication for the verification skills. InterAI returns decisions and evidence; the caller remains responsible for enforcement and execution.
+
 ## Where InterAI Fits
 
 ```text
@@ -250,7 +262,7 @@ InterAI is available as a hosted service and can be discovered or called through
 - x402 / Base USDC payment path
 - prepaid API-key path
 
-SDK package versioning is independent from the hosted runtime version. The hosted service and its discovery manifests remain on their current runtime release until a separate runtime release is made.
+SDK package versioning is independent from the hosted runtime version. The hosted service and its discovery manifests remain on their current runtime release until a separate runtime release is made. MCP Registry-only metadata revisions append `.registry.N` to the hosted prerelease version (for example, `0.1.3-beta.1.registry.1`); they do not identify a new runtime or SDK release.
 
 Install the published SDKs:
 

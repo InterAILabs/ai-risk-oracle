@@ -8,11 +8,33 @@
     "source": "github",
     "id": "1255624406"
   },
-  "version": "0.1.3-beta.1",
+  "version": "0.1.3-beta.1.registry.1",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://api.interailabs.dev/mcp"
+      "url": "https://api.interailabs.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for public discovery; required for authenticated verification. Omit this header when connecting without credentials.",
+          "isRequired": false,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "Your InterAI prepaid API key. Required for authenticated verification tools.",
+              "isRequired": false,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "websiteUrl": "https://api.interailabs.dev",
+  "icons": [
+    {
+      "src": "https://avatars.githubusercontent.com/u/265612949?v=4"
     }
   ]
 }
