@@ -1,6 +1,7 @@
 # InterAI Risk Oracle
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/interailabs-ai-risk-oracle-10ocn2?v=ffa58fa9d64499bee235dc8a8eacbe74)](https://m8ven.ai/mcp/interailabs-ai-risk-oracle-10ocn2?s=readme)
+[![InterAI Risk Oracle MCP server](https://mcprush.com/badge/interai-risk-oracle-mcp/card.svg)](https://mcprush.com/to/interai-risk-oracle-mcp?ref=badge)
 
 **Independent pre-execution decision layer for consequential agent actions.**
 
