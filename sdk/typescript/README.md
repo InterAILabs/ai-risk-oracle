@@ -8,6 +8,8 @@ Package version: `interai-risk-oracle@0.1.7-beta`.
 npm install interai-risk-oracle@0.1.7-beta
 ```
 
+Requirements: Node.js 20 or newer; the package exposes an ESM import.
+
 ## Zero-funding builder trial
 
 A new builder can reach a first hosted verification without moving funds. The controlled demo trial is bounded by InterAI's trial TTL, per-client limits, shared budget, and maximum-verification count.
@@ -45,6 +47,8 @@ const receipt = await client.getTrustReceipt(decision.trust_receipt_id!)
 ```
 
 `onboard()` stores the returned API key on the client when one is issued. The demo trial is for bounded integration evaluation; it is not a source of transferable funds and does not bypass normal production funding requirements.
+
+The trial example uses the compatibility action envelope for evaluation only; it is not an executable authorization.
 
 ## Funded builder workflow
 
@@ -139,4 +143,4 @@ npm run build
 npm pack --dry-run
 ```
 
-See [the durable SQLite dispatch example](../../examples/execution-boundary/README.md) for restart-safe consumption and terminal executor binding. The low-level validator alone does not prevent replay.
+See [the durable SQLite dispatch example](../../examples/execution-boundary/README.md) for restart-safe consumption and terminal executor binding. The low-level validator alone does not prevent replay. Native permissions, approvals and atomic external-state preconditions remain host responsibilities; a successful gate is not proof of execution.
