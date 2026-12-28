@@ -7,14 +7,14 @@
   "status": "hosted",
   "primary_tool": "oracle.verify_autonomous_action",
   "tool_selection": {
-    "oracle.verify_autonomous_action": "Primary tool for new integrations. Call immediately before a consequential autonomous action to obtain allow, review_required, or block plus policy evidence and a trust receipt.",
+    "oracle.verify_autonomous_action": "Primary tool for new integrations. Call before a consequential autonomous action to obtain allow, review_required, or block plus policy evidence and a trust receipt. The host must validate the final canonical intent and authorization, atomically consume it, and enforce native controls before dispatch.",
     "oracle.verify_batch": "Use when the execution layer needs to evaluate multiple proposed items in one authenticated billed request; do not use it as a replacement for per-action gating when actions execute independently.",
     "oracle.verify_response": "Legacy compatibility alias for prompt/response verification. Prefer oracle.verify_autonomous_action for new execution-control integrations.",
     "oracle.get_pricing": "Use before onboarding, funding, or cost estimation. It does not evaluate an action.",
     "oracle.discovery_bundle": "Best single discovery call when an agent needs interfaces, schemas, runtime mode, and sample payloads together.",
     "oracle.service_descriptor": "Use for service capabilities, billing, trust, endpoints, and protocol metadata. Prefer discovery_bundle when samples and schemas are also needed.",
     "oracle.agent_card": "Use specifically for A2A discovery. Do not use it as the general InterAI service descriptor.",
-    "oracle.get_trust_receipt": "Use after verification when a receipt ID must be resolved to its canonical public representation.",
+    "oracle.get_trust_receipt": "Use after verification to retrieve a limited public receipt summary, or complete signed evidence with the owning active Bearer key. A public summary is not execution authorization.",
     "oracle.verify_trust_receipt_signature": "Use when checking service-verifiable HMAC receipt integrity. This is not an independently verifiable public-key signature."
   },
   "tools": [
