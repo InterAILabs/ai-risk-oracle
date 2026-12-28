@@ -8,6 +8,8 @@ Package version: `interai-risk-oracle==0.1.7b0`.
 pip install interai-risk-oracle==0.1.7b0
 ```
 
+Requirements: Python 3.9 or newer (with the declared Certifi dependency).
+
 ## Zero-funding builder trial
 
 A new builder can reach a first hosted verification without moving funds. The controlled demo trial is bounded by InterAI's trial TTL, per-client limits, shared budget, and maximum-verification count.
@@ -45,6 +47,8 @@ receipt = client.get_trust_receipt(decision["trust_receipt_id"])
 ```
 
 `onboard()` stores the returned API key on the client when one is issued. The demo trial is for bounded integration evaluation; it is not transferable funding and does not bypass normal production funding requirements.
+
+The trial example uses the compatibility action envelope for evaluation only; it is not an executable authorization.
 
 ## Funded builder workflow
 
@@ -110,3 +114,11 @@ decision = client.verify({
 If the idempotency key is omitted, the client creates a UUID for the call. Use a stable business-operation key when retrying the same action. `verify_batch()` provides the corresponding bounded batch surface. Configure request timeouts with `timeout_seconds` globally or per verification call.
 
 `get_trust_receipt()` requires the owning API key and returns complete receipt evidence. Use `get_trust_receipt_reference()` when an anonymous existence-only public summary is intentionally sufficient. Signature-verification helpers remain available through `verify_trust_receipt_signature()`, along with `trust_receipts()` and `trust_reputation()`.
+
+## Execution boundary
+
+The Python client provides hosted verification, receipt lookup and service-side signature verification. It does not expose the TypeScript SDK's combined validateAndConsumeReceipt helper. Signature verification alone does not authorize dispatch.
+
+For consequential actions, the host must require an explicit allow, verify the owner-authenticated signed DecisionReceipt through InterAI, reconstruct the final canonical execution intent, compare its digest using the service contract, validate authorization expiry, and atomically consume the single-use authorization in a durable replay store. Preserve native permissions, approvals and external-state preconditions. Fail closed on missing evidence, mismatches, timeouts or unavailable validation. Record execution outcomes separately. Do not dispatch if these checks are not implemented.
+
+See the [architecture and authority boundary](../docs/architecture.md) and [TypeScript execution-boundary example](../examples/execution-boundary/README.md). The latter is a reference, not a Python implementation.
