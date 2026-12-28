@@ -23,5 +23,7 @@ the JSON-RPC 1.0 interface, authentication requirement, media modes, and current
 verification skills. New integrations should prefer the A2A 1.0 card over the
 legacy `agent.json` compatibility surface.
 
+The repository metadata describes the documented contract, not a live availability check. Runtime versions, SDK versions and MCP Registry metadata revisions are independent. Public discovery is not authorization to execute or a promise of free verification. For consequential dispatch, enforce the exact-intent and host-control requirements in [architecture](architecture.md).
+
 The metadata intentionally describes public contracts only. It excludes backend
 internals, private scoring logic, deployment details, secrets, and databases.
