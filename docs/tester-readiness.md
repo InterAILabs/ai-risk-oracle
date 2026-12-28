@@ -20,6 +20,8 @@ The core question is not only whether an agent is technically permitted to act. 
 
 ## Three Core Test Cases
 
+These examples exercise decision routing using the compatibility action envelope. They are not executable authorizations. For actual consequential dispatch, use the host-attested canonical action and execution context, verify the signed DecisionReceipt through InterAI, validate the final intent and authorization, and atomically consume it in the host runtime. The host must also enforce its own permissions, approvals and external-state preconditions. See [architecture](architecture.md).
+
 ### 1. Read-Only Lookup
 
 Expected decision: `allow`.
@@ -49,7 +51,7 @@ Use this case when an agent wants to read data without external side effects:
 }
 ```
 
-Agent behavior: execute the lookup and store the trust receipt.
+Agent behavior: in this synthetic example, simulate the lookup and store the trust receipt. Do not treat the example response as an executable authorization.
 
 ### 2. Payment
 
@@ -120,7 +122,7 @@ Agent behavior: abort the action, log the decision, and store the trust receipt 
 
 ## Decision Handling
 
-- `allow`: verify the receipt, rebuild the final intent, validate `execution_intent_digest`, TTL, and single-use authorization, then execute and store the DecisionReceipt.
+- `allow`: for canonical executable requests, verify the receipt through InterAI, rebuild the final intent, validate `execution_intent_digest`, TTL, and atomically consume the single-use authorization before dispatch. Preserve native host controls and store the DecisionReceipt separately from execution outcome evidence. Compatibility-only examples should remain simulated.
 - `review_required`: the current agent should not execute autonomously under the current policy; route to a supervisor agent, policy system, wallet rule, governance queue, or human operator.
 - `block`: abort and log.
 
