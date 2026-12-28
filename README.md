@@ -178,12 +178,12 @@ Possible authority result:
 }
 ```
 
-The hosted beta currently includes additional compatibility fields such as `score` and `risk_level`; they are omitted above to keep the execution-authority boundary clear.
+The example above uses the compatibility action envelope and is illustrative, not an executable authorization. For consequential dispatch, use the host-attested canonical action and execution context described in Exact-action binding. The hosted beta also includes compatibility fields such as `score` and `risk_level`.
 
 The calling system then decides how to honor that authority decision:
 
 ```text
-ALLOW             -> verify receipt + exact intent + authorization, then execute
+ALLOW             -> verify receipt + exact intent + authorization + host controls, then execute
 REVIEW_REQUIRED   -> route / pause / escalate
 BLOCK             -> abort
 ```
@@ -279,6 +279,7 @@ Useful starting points:
 - [Framework integration examples](examples/framework-integrations)
 - [OpenAI Agents SDK example](examples/framework-integrations/openai-agents)
 - [Mastra example](examples/framework-integrations/mastra)
+- [CrewAI example](examples/framework-integrations/crewai)
 - [Google ADK example](examples/framework-integrations/google-adk)
 - [Integration patterns](docs/integration-patterns.md)
 - [Tester readiness](docs/tester-readiness.md)
