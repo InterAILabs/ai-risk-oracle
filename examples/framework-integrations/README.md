@@ -38,4 +38,4 @@ Every sample side effect is simulated. The examples demonstrate placement and de
 
 ## Package note
 
-The examples call the hosted API directly. That keeps them truthful and runnable without claiming that the InterAI npm or PyPI package is publicly available until the corresponding registry publication is independently verified.
+The examples call the hosted API directly and do not require an InterAI SDK installation. For the documented SDK releases and installation instructions, see the [TypeScript SDK](../../sdk/typescript/README.md) and [Python SDK](../../python/README.md).
