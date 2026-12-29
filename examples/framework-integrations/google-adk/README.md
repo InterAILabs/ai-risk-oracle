@@ -19,7 +19,7 @@ None = execute / dict = skip tool
 
 ADK calls `before_tool_callback` after the tool and arguments are known and before the tool function runs. Returning `None` allows execution; returning a dictionary skips the normal tool execution and uses that dictionary as the tool result.
 
-The sample payment function is simulation-only and performs no real side effect.
+The sample payment function is simulation-only and performs no real side effect. Both decision fields must explicitly be `allow`; transport, HTTP and malformed-response failures skip execution. Vendor identity is included in the compatibility action, but this is not canonical exact-intent authorization. Do not replace the simulation with a real provider call until the host validates the complete owner-authenticated receipt, final canonical intent, expiry, atomic single-use consumption and native controls.
 
 ## Requirements
 
