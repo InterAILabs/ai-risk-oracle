@@ -57,8 +57,8 @@ export class DecisionBindings {
     if (!bound || bound.localIntentDigest !== localIntentDigest(args)) {
       throw new Error("No unconsumed InterAI decision is bound to this exact Mastra tool call and arguments")
     }
-    if (bound.decision === "block") throw new Error("A BLOCK decision is non-authorizing")
-    // Call only from Mastra execute: it occurs after ALLOW or native approval.
+    if (bound.decision !== "allow") throw new Error("A non-ALLOW decision is non-authorizing")
+    // Simulation only: native approval cannot override a non-ALLOW decision.
     this.#byToolCallId.delete(toolCallId)
     return bound
   }
