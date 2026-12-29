@@ -96,14 +96,14 @@ test("mixed BLOCK and ALLOW never lets args-only beforeToolCall attribute BLOCK 
   assert.equal(canProceedBeforeToolCallWithoutToolCallId(bindings, vendorA), false)
 })
 
-test("consuming approved call-1 leaves call-2's review binding untouched", () => {
+test("consuming ALLOW call-1 leaves call-2's review binding untouched", () => {
   const bindings = new DecisionBindings()
-  bindings.remember("call-1", vendorA, { decision: "review_required" })
+  bindings.remember("call-1", vendorA, { decision: "allow" })
   bindings.remember("call-2", vendorA, { decision: "review_required" })
   assert.equal(bindings.consumeForExecution("call-1", vendorA).toolCallId, "call-1")
-  // A later attempt with call-1 cannot consume call-2's still-pending binding.
   assert.throws(() => bindings.consumeForExecution("call-1", vendorA))
   assert.equal(bindings.uniqueFor(vendorA)?.toolCallId, "call-2")
+  assert.throws(() => bindings.consumeForExecution("call-2", vendorA), /non-authorizing/)
 })
 
 test("duplicate resume cannot produce a second local execution", () => {
