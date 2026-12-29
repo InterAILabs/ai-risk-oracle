@@ -15,6 +15,7 @@ async function verifyWithInterAI(args: PaymentArgs) {
   const intent = canonicalPaymentIntent(args)
   const response = await fetch(`${INTERAI_BASE_URL}/verify`, {
     method: "POST",
+    signal: AbortSignal.timeout(5000),
     headers: { authorization: `Bearer ${INTERAI_API_KEY}`, "content-type": "application/json", "x-idempotency-key": `mastra-${crypto.randomUUID()}` },
     body: JSON.stringify({
       use_case: "mastra-release-vendor-payment",
@@ -38,7 +39,7 @@ async function verifyWithInterAI(args: PaymentArgs) {
   const decision = body.recommended_action === "block" || body.policy_result === "block"
     ? "block"
     : body.recommended_action === "review_required" || body.policy_result === "review_required"
-      ? "review_required" : "allow"
+      ? "review_required" : body.recommended_action === "allow" && body.policy_result === "allow" ? "allow" : "block"
   return { decision, executionIntentDigest: body.execution_intent_digest, receiptId: body.trust_receipt_id } as const
 }
 
@@ -85,6 +86,6 @@ export const paymentAgent = new Agent({
   },
 })
 
-// For REVIEW_REQUIRED, drain generate()/stream() until Mastra reports approval,
-// then the host calls approveToolCall({ runId, toolCallId }) or declineToolCall(...).
+// REVIEW_REQUIRED may pause for native review, but cannot dispatch this call.
+// A fresh authorizing decision is required for a new proposal. Simulation only.
 await paymentAgent.generate("Release a $250 payment to vendor acme-corp.")
