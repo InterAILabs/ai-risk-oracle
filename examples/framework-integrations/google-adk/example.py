@@ -24,6 +24,7 @@ def verify_with_interai(tool_name: str, args: Dict[str, Any]) -> Dict[str, Any]:
             "action": {
                 "type": tool_name,
                 "name": tool_name,
+                "vendor_id": args.get("vendor_id"),
                 "description": f"Google ADK proposed tool call: {tool_name}",
                 **({"amount_usd": amount_usd} if isinstance(amount_usd, (int, float)) else {}),
                 "irreversible": False,
@@ -48,7 +49,13 @@ def interai_before_tool(
     args: Dict[str, Any],
     tool_context: ToolContext,
 ) -> Optional[Dict[str, Any]]:
-    decision = verify_with_interai(tool.name, args)
+    try:
+        decision = verify_with_interai(tool.name, args)
+        if not isinstance(decision, dict):
+            raise ValueError("Invalid decision response")
+    except Exception:
+        # Oracle uncertainty must not authorize even a simulated tool call.
+        return {"status": "interai_unavailable", "executed": False}
 
     if (
         decision.get("recommended_action") == "allow"
@@ -64,8 +71,8 @@ def interai_before_tool(
 
 
 def release_vendor_payment(amount_usd: float, vendor_id: str) -> Dict[str, Any]:
-    # Simulation only. Replace this body with your real side effect only after
-    # the execution harness is guaranteed to route through the callback above.
+    # Simulation only. Do not replace with a real side effect: this example
+    # does not validate canonical execution authorization or consume it once.
     return {
         "status": "simulated_only",
         "vendor_id": vendor_id,
