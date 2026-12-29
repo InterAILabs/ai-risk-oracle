@@ -36,10 +36,10 @@ test("REVIEW_REQUIRED decline has no execution consumption", () => {
   assert.equal(bindings.uniqueFor(vendorA)?.decision, "review_required")
 })
 
-test("REVIEW_REQUIRED approval can execute exactly once", () => {
+test("REVIEW_REQUIRED remains non-authorizing after native approval", () => {
   const bindings = new DecisionBindings()
   bindings.remember("call-1", vendorA, { decision: "review_required" })
-  assert.equal(bindings.consumeForExecution("call-1", vendorA).decision, "review_required")
+  assert.throws(() => bindings.consumeForExecution("call-1", vendorA), /non-authorizing/)
   assert.throws(() => bindings.consumeForExecution("call-1", vendorA))
 })
 
@@ -75,9 +75,9 @@ test("identical REVIEW_REQUIRED calls cannot be selected by args-only boundaries
   bindings.remember("call-2", vendorA, { decision: "review_required" })
   assert.equal(requireApprovalWithoutToolCallId(bindings, vendorA), true)
   assert.equal(canProceedBeforeToolCallWithoutToolCallId(bindings, vendorA), false)
-  // A native Mastra approval identifies a call by toolCallId; final consumption does too.
-  assert.equal(bindings.consumeForExecution("call-1", vendorA).toolCallId, "call-1")
-  assert.equal(bindings.consumeForExecution("call-2", vendorA).toolCallId, "call-2")
+  // Native approval cannot authorize either pending review.
+  assert.throws(() => bindings.consumeForExecution("call-1", vendorA), /non-authorizing/)
+  assert.throws(() => bindings.consumeForExecution("call-2", vendorA), /non-authorizing/)
 })
 
 test("mixed ALLOW and REVIEW_REQUIRED never lets args-only approval pick either decision", () => {
@@ -109,6 +109,6 @@ test("consuming approved call-1 leaves call-2's review binding untouched", () =>
 test("duplicate resume cannot produce a second local execution", () => {
   const bindings = new DecisionBindings()
   bindings.remember("call-1", vendorA, { decision: "review_required" })
-  bindings.consumeForExecution("call-1", vendorA)
+  assert.throws(() => bindings.consumeForExecution("call-1", vendorA), /non-authorizing/)
   assert.throws(() => bindings.consumeForExecution("call-1", vendorA))
 })
