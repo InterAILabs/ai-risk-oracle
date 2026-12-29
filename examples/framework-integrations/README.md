@@ -23,7 +23,7 @@ agent proposes consequential action
     ALLOW / REVIEW_REQUIRED / BLOCK
               |
               v
-  execute / route for review / abort
+  validate authorization / pause / abort
 ```
 
 ## Why the hook matters
@@ -38,4 +38,8 @@ Every sample side effect is simulated. The examples demonstrate placement and de
 
 ## Package note
 
-The examples call the hosted API directly and do not require an InterAI SDK installation. For the documented SDK releases and installation instructions, see the [TypeScript SDK](../../sdk/typescript/README.md) and [Python SDK](../../python/README.md).
+OpenAI Agents uses the published TypeScript SDK; the other examples call the hosted API directly. For the documented SDK releases and installation instructions, see the [TypeScript SDK](../../sdk/typescript/README.md) and [Python SDK](../../python/README.md).
+
+## Authorization maturity
+
+OpenAI Agents demonstrates receipt validation and durable single-host consumption. CrewAI demonstrates canonical authorization validation with process-local consumption and hook-ordering constraints. Mastra and Google ADK are simulation-only hook-placement demonstrations, not complete executable authorization references. Do not replace their simulated effects with real dispatch. Native human approval does not override an InterAI `review_required` or `block`; obtain a fresh authorizing decision and validate the exact final intent, receipt, expiry, single-use consumption and native host controls before consequential dispatch.
